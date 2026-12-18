@@ -1,25 +1,44 @@
 import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom'
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Table2, Calendar, Star, BarChart3, Menu, LayoutGrid } from 'lucide-react'
 import InstitutionalHeader from '../../components/layout/InstitutionalHeader'
 import Sidebar from '../../components/layout/Sidebar'
 import ModuleLauncherGrid from '../../components/layout/ModuleLauncherGrid'
-import PlaceholderCard from '../../components/ui/PlaceholderCard'
+import SupportModal from '../../components/layout/SupportModal'
+import {
+  MyTimetablePage,
+  MyAvailabilityPage,
+  PreferredSlotsPage,
+  MyWorkloadPage,
+} from './FacultyViews'
+import { api } from '../../lib/api'
 import type { ModuleCard } from '../../components/layout/ModuleLauncherGrid'
-
-const MODULES: ModuleCard[] = [
-  { id: 'my-timetable', title: 'My Timetable', icon: Table2, path: 'my-timetable' },
-  { id: 'my-availability', title: 'My Availability', icon: Calendar, path: 'my-availability' },
-  { id: 'preferred-slots', title: 'Preferred Slots', icon: Star, path: 'preferred-slots' },
-  { id: 'my-workload', title: 'My Workload', icon: BarChart3, path: 'my-workload' },
-]
-
-const SIDEBAR_ITEMS = MODULES.map(m => ({ id: m.id, label: m.title, icon: m.icon, path: m.path }))
 
 export default function FacultyPortal() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [supportOpen, setSupportOpen] = useState(false)
   const location = useLocation()
+
+  const { data: portalData } = useQuery({
+    queryKey: ['faculty-portal-me'],
+    queryFn: async () => (await api.get('/faculty-portal/me')).data.data as {
+      assignments: Array<{ hoursPerWeek: number }>
+      availability: Array<{ status: string }>
+    },
+  })
+
+  const totalWeeklyHours = portalData?.assignments?.reduce((s, a) => s + a.hoursPerWeek, 0) ?? 21
+
+  const modules: ModuleCard[] = [
+    { id: 'my-timetable', title: 'My Timetable', subtitle: 'Published weekly schedule', icon: Table2, path: 'my-timetable' },
+    { id: 'my-availability', title: 'My Availability', subtitle: 'Submit slot availability', icon: Calendar, path: 'my-availability' },
+    { id: 'preferred-slots', title: 'Preferred Slots', subtitle: 'Preferred / Neutral / Avoid', icon: Star, path: 'preferred-slots' },
+    { id: 'my-workload', title: 'My Workload', subtitle: 'Assigned hours & limits', badge: `${totalWeeklyHours}h`, icon: BarChart3, path: 'my-workload' },
+  ]
+
+  const sidebarItems = modules.map((m) => ({ id: m.id, label: m.title, icon: m.icon, path: m.path }))
 
   const isLauncherIndex =
     location.pathname === '/faculty' || location.pathname === '/faculty/'
@@ -31,7 +50,7 @@ export default function FacultyPortal() {
       <div className="flex">
         {!isLauncherIndex && (
           <Sidebar
-            items={SIDEBAR_ITEMS}
+            items={sidebarItems}
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
             isCollapsed={sidebarCollapsed}
@@ -64,11 +83,20 @@ export default function FacultyPortal() {
           )}
 
           <Routes>
-            <Route index element={<ModuleLauncherGrid modules={MODULES} basePath="/faculty" />} />
-            <Route path="my-timetable" element={<PlaceholderCard title="My Timetable" icon={Table2} description="View your published weekly timetable with class schedule and room details." />} />
-            <Route path="my-availability" element={<PlaceholderCard title="My Availability" icon={Calendar} description="Submit your availability (Available/Unavailable) for each time slot by week." />} />
-            <Route path="preferred-slots" element={<PlaceholderCard title="Preferred Slots" icon={Star} description="Set your slot preferences (Preferred/Neutral/Avoid) for timetable optimization." />} />
-            <Route path="my-workload" element={<PlaceholderCard title="My Workload" icon={BarChart3} description="Track your daily and weekly teaching hours against your assigned limits." />} />
+            <Route
+              index
+              element={
+                <ModuleLauncherGrid
+                  modules={modules}
+                  basePath="/faculty"
+                  portalLabel="Faculty Self-Service Portal"
+                />
+              }
+            />
+            <Route path="my-timetable" element={<MyTimetablePage />} />
+            <Route path="my-availability" element={<MyAvailabilityPage />} />
+            <Route path="preferred-slots" element={<PreferredSlotsPage />} />
+            <Route path="my-workload" element={<MyWorkloadPage />} />
             <Route path="*" element={<Navigate to="/faculty" replace />} />
           </Routes>
         </main>
@@ -76,11 +104,14 @@ export default function FacultyPortal() {
 
       <button
         type="button"
+        onClick={() => setSupportOpen(true)}
         className="fixed bottom-6 left-6 bg-[#1D6FE2] text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg hover:bg-[#155BC0] transition-colors flex items-center gap-2 z-50"
       >
         <span className="w-2 h-2 bg-white rounded-full" />
         Support
       </button>
+
+      <SupportModal isOpen={supportOpen} onClose={() => setSupportOpen(false)} />
     </div>
   )
 }

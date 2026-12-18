@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import authRoutes from './auth.routes';
 import dashboardRoutes from './dashboard.routes';
+import masterDataRoutes from './masterData.routes';
+import facultyPortalRoutes from './facultyPortal.routes';
 
 const router = Router();
 
@@ -32,5 +34,7 @@ router.get('/health', async (_req, res) => {
 
 router.use('/auth', authRoutes);
 router.use('/dashboard', dashboardRoutes);
+router.use('/master', masterDataRoutes);
+router.use('/faculty-portal', facultyPortalRoutes);
 
 export default router;

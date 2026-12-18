@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Mail, Lock, Eye, EyeOff, Calendar, Users, AlertTriangle, FileText } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, Calendar, Users, AlertTriangle, FileText, Info } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { api } from '../../lib/api'
 
@@ -10,6 +10,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [infoNote, setInfoNote] = useState('')
   const { setAuth } = useAuth()
   const navigate = useNavigate()
 
@@ -51,7 +52,10 @@ export default function LoginPage() {
             <h2 className="text-[#1A2B5F] font-bold text-xl leading-tight">
               Zeal Institutes
             </h2>
-            <p className="text-slate-500 text-sm mt-1">Timetable Management System</p>
+            <p className="text-slate-600 text-sm mt-1">College Timetable Management System</p>
+            <p className="text-[11px] font-medium text-[#1D6FE2] mt-1">
+              Dept. of Computer Engineering • S.Y.B.Tech Sem-I (2026–27)
+            </p>
           </div>
 
           <div className="flex-1 flex flex-col justify-center gap-4">
@@ -163,9 +167,36 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 flex items-center justify-between text-xs text-slate-400">
-            <button type="button" className="hover:text-[#1D6FE2] transition-colors">Help / Support</button>
-            <button type="button" className="hover:text-[#1D6FE2] transition-colors">Forgot Password?</button>
+            <button
+              type="button"
+              onClick={() =>
+                setInfoNote(
+                  'Support: Contact the CSE Department Timetable Coordinator (coordinator@zeal.edu.in) or Admin (admin@zeal.edu.in).'
+                )
+              }
+              className="hover:text-[#1D6FE2] transition-colors"
+            >
+              Help / Support
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setInfoNote(
+                  'Password Reset (FR-AUTH-04): Please contact your Department Timetable Coordinator or IT Admin to reset your portal credentials.'
+                )
+              }
+              className="hover:text-[#1D6FE2] transition-colors"
+            >
+              Forgot Password?
+            </button>
           </div>
+
+          {infoNote && (
+            <div className="mt-3 bg-[#EFF4FB] border border-[#1D6FE2]/20 text-[#1A2B5F] text-xs px-3.5 py-2.5 rounded-xl flex items-start gap-2">
+              <Info className="w-4 h-4 text-[#1D6FE2] flex-shrink-0 mt-0.5" />
+              <span>{infoNote}</span>
+            </div>
+          )}
 
           {/* Quick-fill hints */}
           <div className="mt-6 p-3 bg-slate-50 rounded-xl border border-slate-100">
