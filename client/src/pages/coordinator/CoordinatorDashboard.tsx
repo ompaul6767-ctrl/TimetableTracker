@@ -51,7 +51,7 @@ interface DashboardResponse {
   }>
   facultyWorkload: Array<{
     id: string
-    employeeCode: string
+    prn: string
     fullName: string
     email: string
     designation: string
@@ -325,7 +325,7 @@ export default function CoordinatorDashboard() {
                 <div key={f.id}>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="font-medium text-[#1A2B5F]">
-                      <span className="text-slate-400 mr-1.5">{f.employeeCode}</span>
+                      <span className="text-slate-400 mr-1.5">{f.prn}</span>
                       {f.fullName}
                     </span>
                     <span className="text-slate-500 font-medium">

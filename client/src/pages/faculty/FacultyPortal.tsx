@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Table2, Calendar, Star, BarChart3, Menu, LayoutGrid } from 'lucide-react'
+import { Table2, Calendar, Star, BarChart3, Menu, LayoutGrid, UserRound } from 'lucide-react'
 import InstitutionalHeader from '../../components/layout/InstitutionalHeader'
 import Sidebar from '../../components/layout/Sidebar'
 import ModuleLauncherGrid from '../../components/layout/ModuleLauncherGrid'
@@ -14,6 +14,7 @@ import {
 } from './FacultyViews'
 import { api } from '../../lib/api'
 import type { ModuleCard } from '../../components/layout/ModuleLauncherGrid'
+import FacultyProfilePage from './FacultyProfilePage'
 
 export default function FacultyPortal() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -36,6 +37,7 @@ export default function FacultyPortal() {
     { id: 'my-availability', title: 'My Availability', subtitle: 'Submit slot availability', icon: Calendar, path: 'my-availability' },
     { id: 'preferred-slots', title: 'Preferred Slots', subtitle: 'Preferred / Neutral / Avoid', icon: Star, path: 'preferred-slots' },
     { id: 'my-workload', title: 'My Workload', subtitle: 'Assigned hours & limits', badge: `${totalWeeklyHours}h`, icon: BarChart3, path: 'my-workload' },
+    { id: 'profile', title: 'Profile', subtitle: 'Faculty details & PRN', icon: UserRound, path: 'profile' },
   ]
 
   const sidebarItems = modules.map((m) => ({ id: m.id, label: m.title, icon: m.icon, path: m.path }))
@@ -93,6 +95,7 @@ export default function FacultyPortal() {
                 />
               }
             />
+            <Route path="profile" element={<FacultyProfilePage />} />
             <Route path="my-timetable" element={<MyTimetablePage />} />
             <Route path="my-availability" element={<MyAvailabilityPage />} />
             <Route path="preferred-slots" element={<PreferredSlotsPage />} />

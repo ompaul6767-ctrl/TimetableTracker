@@ -17,7 +17,7 @@ function LoadingSkeleton() {
  * ========================================================================== */
 interface FacultyRow {
   id: string
-  employeeCode: string | null
+  prn: string
   fullName: string
   email: string
   designation: string
@@ -42,7 +42,7 @@ export function FacultyPage() {
   const filtered = data.filter(
     (f) =>
       f.fullName.toLowerCase().includes(search.toLowerCase()) ||
-      (f.employeeCode ?? '').toLowerCase().includes(search.toLowerCase()) ||
+      f.prn.toLowerCase().includes(search.toLowerCase()) ||
       f.email.toLowerCase().includes(search.toLowerCase())
   )
 
@@ -74,7 +74,7 @@ export function FacultyPage() {
         <table className="w-full text-xs">
           <thead className="bg-[#EEF2FA] text-[#1A2B5F]">
             <tr>
-              <th className="text-left px-4 py-3 font-semibold">Code</th>
+              <th className="text-left px-4 py-3 font-semibold">PRN / Code</th>
               <th className="text-left px-4 py-3 font-semibold">Faculty Name</th>
               <th className="text-left px-4 py-3 font-semibold">Email</th>
               <th className="text-center px-4 py-3 font-semibold">Daily Max</th>
@@ -88,7 +88,7 @@ export function FacultyPage() {
               const pct = f.maxWeeklyHours > 0 ? Math.round((f.assignedTotalHours / f.maxWeeklyHours) * 100) : 0
               return (
                 <tr key={f.id} className="hover:bg-[#F7F9FC]">
-                  <td className="px-4 py-3 font-bold text-[#1D6FE2]">{f.employeeCode || '—'}</td>
+                  <td className="px-4 py-3 font-bold text-[#1D6FE2]">{f.prn}</td>
                   <td className="px-4 py-3">
                     <p className="font-semibold text-[#1A2B5F]">{f.fullName}</p>
                     <p className="text-[11px] text-slate-400">{f.designation}</p>
@@ -188,7 +188,7 @@ export function SubjectsPage() {
         <table className="w-full text-xs">
           <thead className="bg-[#EEF2FA] text-[#1A2B5F]">
             <tr>
-              <th className="text-left px-4 py-3 font-semibold">Code</th>
+              <th className="text-left px-4 py-3 font-semibold">PRN / Code</th>
               <th className="text-left px-4 py-3 font-semibold">Subject Name</th>
               <th className="text-center px-4 py-3 font-semibold">Semester</th>
               <th className="text-center px-4 py-3 font-semibold">Component</th>

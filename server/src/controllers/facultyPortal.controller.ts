@@ -122,7 +122,7 @@ export const getMyFacultyPortalData = async (req: Request, res: Response, next: 
       data: {
         faculty: {
           id: faculty.id,
-          employeeCode: faculty.employeeCode,
+          prn: faculty.prn,
           fullName: `${faculty.firstName} ${faculty.lastName}`,
           email: faculty.email,
           designation: faculty.designation ?? 'Assistant Professor',

@@ -130,7 +130,7 @@ interface AssignmentData {
   assignments: Array<{
     id: string
     hoursPerWeek: number
-    faculty: { id: string; employeeCode: string | null; fullName: string }
+    faculty: { id: string; prn: string; fullName: string }
     subject: { id: string; code: string; name: string; type: string }
     division: { id: string; name: string; year: number; semester: number }
     batch: { id: string; name: string } | null
@@ -212,7 +212,7 @@ export function TeachingAssignmentsPage() {
                       <div key={m.id} className="bg-teal-50/70 border border-teal-100 rounded-lg px-2 py-1">
                         <span className="font-semibold text-[#1A2B5F]">{m.faculty.fullName}</span>
                         <span className="text-[10px] text-teal-700 ml-1.5">
-                          ({m.faculty.employeeCode}, {m.hoursPerWeek}h)
+                          ({m.faculty.prn}, {m.hoursPerWeek}h)
                         </span>
                       </div>
                     ))}
@@ -231,7 +231,7 @@ export function TeachingAssignmentsPage() {
                       <div className="bg-[#EFF4FB] border border-[#1D6FE2]/20 rounded-lg px-2.5 py-1 inline-block">
                         <span className="font-semibold text-[#1A2B5F]">{theory.faculty.fullName}</span>
                         <span className="text-[10px] text-[#1D6FE2] ml-1.5">
-                          ({theory.faculty.employeeCode}, {theory.hoursPerWeek}h)
+                          ({theory.faculty.prn}, {theory.hoursPerWeek}h)
                         </span>
                       </div>
                     ) : (
@@ -255,7 +255,7 @@ export function TeachingAssignmentsPage() {
  * 7. FACULTY AVAILABILITY MONITOR (SRS W09 / FR-AVL-01)
  * ========================================================================== */
 interface AvailabilityResponse {
-  faculty: Array<{ id: string; employeeCode: string | null; fullName: string; email: string }>
+  faculty: Array<{ id: string; prn: string; fullName: string; email: string }>
   timeSlots: TimeSlotRow[]
   availabilities: Array<{ facultyId: string; timeSlotId: string; status: 'AVAILABLE' | 'UNAVAILABLE' }>
 }
@@ -307,7 +307,7 @@ export function AvailabilityMonitorPage() {
                 }`}
               >
                 <span className="truncate">
-                  {f.employeeCode} • {f.fullName}
+                  {f.prn} • {f.fullName}
                 </span>
                 {hasEntries && <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] flex-shrink-0" />}
               </button>
@@ -319,7 +319,7 @@ export function AvailabilityMonitorPage() {
         <div className="lg:col-span-3 bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-[#1A2B5F]">
-              {activeFaculty?.fullName} ({activeFaculty?.employeeCode})
+              {activeFaculty?.fullName} ({activeFaculty?.prn})
             </h2>
             <div className="flex gap-3 text-[11px]">
               <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#E6F9ED] border border-[#16A34A]" /> Available</span>

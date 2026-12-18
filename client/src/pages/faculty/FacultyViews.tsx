@@ -8,7 +8,7 @@ const DAY_ORDER = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATU
 interface FacultyPortalData {
   faculty: {
     id: string
-    employeeCode: string | null
+    prn: string
     fullName: string
     email: string
     designation: string
@@ -86,7 +86,7 @@ export function MyTimetablePage() {
             My Weekly Timetable (SRS FP-02)
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            {data.faculty ? `${data.faculty.fullName} (${data.faculty.employeeCode}) • ` : ''}
+            {data.faculty ? `${data.faculty.fullName} (${data.faculty.prn}) • ` : ''}
             Displays only published timetable data for {data.currentTerm?.year} {data.currentTerm?.semester}
           </p>
         </div>
@@ -489,7 +489,7 @@ export function MyWorkloadPage() {
           My Assigned Workload (SRS FP-05)
         </h1>
         <p className="text-xs text-slate-500 mt-0.5">
-          {data.faculty ? `${data.faculty.fullName} (${data.faculty.employeeCode}) • ${data.faculty.department.name}` : 'Faculty Account'}
+          {data.faculty ? `${data.faculty.fullName} (${data.faculty.prn}) • ${data.faculty.department.name}` : 'Faculty Account'}
         </p>
       </div>
 

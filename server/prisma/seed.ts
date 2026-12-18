@@ -230,27 +230,27 @@ async function main() {
   // =============================================
   const facultyData = [
     // Theory faculty
-    { firstName: 'Kinjal', lastName: 'Vele', email: 'kinjal.vele@zeal.edu.in', employeeCode: 'F001', userId: facultyUserAccount.id },
-    { firstName: 'Sanjay', lastName: 'Dhage', email: 'sanjay.dhage@zeal.edu.in', employeeCode: 'F002' },
-    { firstName: 'Pradnya', lastName: 'Igave', email: 'pradnya.igave@zeal.edu.in', employeeCode: 'F003' },
-    { firstName: 'A. S.', lastName: 'Pijdurkar', email: 'as.pijdurkar@zeal.edu.in', employeeCode: 'F004' },
-    { firstName: 'Santosh', lastName: 'Varpe', email: 'santosh.varpe@zeal.edu.in', employeeCode: 'F005' },
-    { firstName: 'J. S.', lastName: 'Nadaf', email: 'js.nadaf@zeal.edu.in', employeeCode: 'F006' },
-    { firstName: 'Ganesh', lastName: 'Warule', email: 'ganesh.warule@zeal.edu.in', employeeCode: 'F007' },
-    { firstName: 'Vidya', lastName: 'Salunkhe', email: 'vidya.salunkhe@zeal.edu.in', employeeCode: 'F008' },
-    { firstName: 'Pooja', lastName: 'Kachare', email: 'pooja.kachare@zeal.edu.in', employeeCode: 'F009' },
-    { firstName: 'R. R.', lastName: 'Jadhav', email: 'rr.jadhav@zeal.edu.in', employeeCode: 'F010' },
-    { firstName: 'Y. P.', lastName: 'Shirbhate', email: 'yp.shirbhate@zeal.edu.in', employeeCode: 'F011' },
-    { firstName: 'A. S.', lastName: 'Khaple', email: 'as.khaple@zeal.edu.in', employeeCode: 'F012' },
+    { firstName: 'Kinjal', lastName: 'Vele', email: 'kinjal.vele@zeal.edu.in', prn: 'F001', userId: facultyUserAccount.id },
+    { firstName: 'Sanjay', lastName: 'Dhage', email: 'sanjay.dhage@zeal.edu.in', prn: 'F002' },
+    { firstName: 'Pradnya', lastName: 'Igave', email: 'pradnya.igave@zeal.edu.in', prn: 'F003' },
+    { firstName: 'A. S.', lastName: 'Pijdurkar', email: 'as.pijdurkar@zeal.edu.in', prn: 'F004' },
+    { firstName: 'Santosh', lastName: 'Varpe', email: 'santosh.varpe@zeal.edu.in', prn: 'F005' },
+    { firstName: 'J. S.', lastName: 'Nadaf', email: 'js.nadaf@zeal.edu.in', prn: 'F006' },
+    { firstName: 'Ganesh', lastName: 'Warule', email: 'ganesh.warule@zeal.edu.in', prn: 'F007' },
+    { firstName: 'Vidya', lastName: 'Salunkhe', email: 'vidya.salunkhe@zeal.edu.in', prn: 'F008' },
+    { firstName: 'Pooja', lastName: 'Kachare', email: 'pooja.kachare@zeal.edu.in', prn: 'F009' },
+    { firstName: 'R. R.', lastName: 'Jadhav', email: 'rr.jadhav@zeal.edu.in', prn: 'F010' },
+    { firstName: 'Y. P.', lastName: 'Shirbhate', email: 'yp.shirbhate@zeal.edu.in', prn: 'F011' },
+    { firstName: 'A. S.', lastName: 'Khaple', email: 'as.khaple@zeal.edu.in', prn: 'F012' },
     // Lab faculty
-    { firstName: 'A. M.', lastName: 'Shinde', email: 'am.shinde@zeal.edu.in', employeeCode: 'F013' },
-    { firstName: 'R.', lastName: 'Yawalkar', email: 'r.yawalkar@zeal.edu.in', employeeCode: 'F014' },
-    { firstName: 'B.', lastName: 'Gorde', email: 'b.gorde@zeal.edu.in', employeeCode: 'F015' },
-    { firstName: 'S. D.', lastName: 'Nanaware', email: 'sd.nanaware@zeal.edu.in', employeeCode: 'F016' },
-    { firstName: 'Sonali', lastName: 'Goral', email: 'sonali.goral@zeal.edu.in', employeeCode: 'F017' },
-    { firstName: 'P. S.', lastName: 'Kachare', email: 'ps.kachare@zeal.edu.in', employeeCode: 'F018' },
-    { firstName: 'Rohit', lastName: 'Sonone', email: 'rohit.sonone@zeal.edu.in', employeeCode: 'F019' },
-    { firstName: 'Ashwini', lastName: 'Golande', email: 'ashwini.golande@zeal.edu.in', employeeCode: 'F020' },
+    { firstName: 'A. M.', lastName: 'Shinde', email: 'am.shinde@zeal.edu.in', prn: 'F013' },
+    { firstName: 'R.', lastName: 'Yawalkar', email: 'r.yawalkar@zeal.edu.in', prn: 'F014' },
+    { firstName: 'B.', lastName: 'Gorde', email: 'b.gorde@zeal.edu.in', prn: 'F015' },
+    { firstName: 'S. D.', lastName: 'Nanaware', email: 'sd.nanaware@zeal.edu.in', prn: 'F016' },
+    { firstName: 'Sonali', lastName: 'Goral', email: 'sonali.goral@zeal.edu.in', prn: 'F017' },
+    { firstName: 'P. S.', lastName: 'Kachare', email: 'ps.kachare@zeal.edu.in', prn: 'F018' },
+    { firstName: 'Rohit', lastName: 'Sonone', email: 'rohit.sonone@zeal.edu.in', prn: 'F019' },
+    { firstName: 'Ashwini', lastName: 'Golande', email: 'ashwini.golande@zeal.edu.in', prn: 'F020' },
   ];
 
   const facultyMap: Record<string, string> = {};
@@ -260,9 +260,9 @@ async function main() {
       const faculty = await prisma.faculty.create({
         data: { departmentId: dept.id, ...f },
       });
-      facultyMap[f.employeeCode] = faculty.id;
+      facultyMap[f.prn] = faculty.id;
     } else {
-      facultyMap[f.employeeCode] = existing.id;
+      facultyMap[f.prn] = existing.id;
     }
   }
   console.log(`✅ Ensured ${facultyData.length} faculty members`);

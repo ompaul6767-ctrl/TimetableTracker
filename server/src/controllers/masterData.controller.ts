@@ -15,7 +15,7 @@ export const getFacultyList = async (_req: Request, res: Response, next: NextFun
     const [faculty, assignments] = await Promise.all([
       prisma.faculty.findMany({
         where: { isActive: true },
-        orderBy: [{ employeeCode: 'asc' }, { firstName: 'asc' }],
+        orderBy: [{ prn: 'asc' }, { firstName: 'asc' }],
         include: {
           department: { select: { code: true, name: true } },
           user: { select: { id: true, email: true, role: true, isActive: true } },
@@ -42,7 +42,7 @@ export const getFacultyList = async (_req: Request, res: Response, next: NextFun
       const load = hoursByFaculty.get(f.id) ?? { theory: 0, practical: 0, count: 0 };
       return {
         id: f.id,
-        employeeCode: f.employeeCode,
+        prn: f.prn,
         firstName: f.firstName,
         lastName: f.lastName,
         fullName: `${f.firstName} ${f.lastName}`,
@@ -200,7 +200,7 @@ export const getTeachingAssignments = async (req: Request, res: Response, next: 
           ...(divisionId ? { divisionId } : {}),
         },
         include: {
-          faculty: { select: { id: true, employeeCode: true, firstName: true, lastName: true } },
+          faculty: { select: { id: true, prn: true, firstName: true, lastName: true } },
           subject: { select: { id: true, code: true, name: true, type: true } },
           division: { select: { id: true, name: true, year: true, semester: true } },
         },
@@ -241,8 +241,8 @@ export const getAvailabilityOverview = async (_req: Request, res: Response, next
     const [faculty, timeSlots, availabilities, settings] = await Promise.all([
       prisma.faculty.findMany({
         where: { isActive: true },
-        orderBy: { employeeCode: 'asc' },
-        select: { id: true, employeeCode: true, firstName: true, lastName: true, email: true },
+        orderBy: { prn: 'asc' },
+        select: { id: true, prn: true, firstName: true, lastName: true, email: true },
       }),
       prisma.timeSlot.findMany({
         where: { isActive: true },

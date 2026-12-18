@@ -33,10 +33,10 @@ export const getDashboardSummary = async (_req: Request, res: Response, next: Ne
     ] = await Promise.all([
       prisma.faculty.findMany({
         where: { isActive: true },
-        orderBy: { employeeCode: 'asc' },
+        orderBy: { prn: 'asc' },
         select: {
           id: true,
-          employeeCode: true,
+          prn: true,
           firstName: true,
           lastName: true,
           email: true,
@@ -115,7 +115,7 @@ export const getDashboardSummary = async (_req: Request, res: Response, next: Ne
         : 0;
       return {
         id: f.id,
-        employeeCode: f.employeeCode ?? '—',
+        prn: f.prn,
         fullName: `${f.firstName} ${f.lastName}`,
         email: f.email,
         designation: f.designation ?? 'Assistant Professor',
